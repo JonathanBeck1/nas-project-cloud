@@ -1,12 +1,40 @@
 import type { FileClassification, FileFamily, FilePreviewKind } from "./types";
 
-const LABELS: Record<string, string> = {
+const CAD_LABELS: Record<string, string> = {
   "3mf": "3MF Project",
   stl: "STL Model",
   step: "STEP Model",
   stp: "STEP Model",
   obj: "OBJ Model",
   f3d: "Fusion 360 Design",
+  bgcode: "Binary G-code",
+  ufp: "UltiMaker Format Package",
+  ply: "PLY Model",
+  glb: "Binary glTF Model",
+  gltf: "glTF Model",
+  amf: "Additive Manufacturing File",
+  scad: "OpenSCAD Script",
+  fcstd: "FreeCAD Document",
+  dxf: "DXF Drawing",
+  iges: "IGES Model",
+  igs: "IGES Model",
+  sldprt: "SolidWorks Part",
+  sldasm: "SolidWorks Assembly",
+  ipt: "Inventor Part",
+  iam: "Inventor Assembly",
+  skp: "SketchUp Model",
+  "3dm": "Rhino Model",
+  ctb: "CHITUBOX Resin Print",
+  goo: "Goo Resin Print",
+  pwmx: "Photon Mono X Resin Print",
+  sl1: "Prusa SL1 Resin Print",
+  kicad_pcb: "KiCad PCB Layout",
+  kicad_sch: "KiCad Schematic",
+  kicad_pro: "KiCad Project"
+};
+
+const LABELS: Record<string, string> = {
+  ...CAD_LABELS,
   webm: "WebM Video",
   mp4: "MP4 Video",
   mov: "QuickTime Video",
@@ -23,7 +51,7 @@ const LABELS: Record<string, string> = {
 };
 
 const FAMILIES: Record<FileFamily, Set<string>> = {
-  cad: new Set(["3mf", "stl", "step", "stp", "obj", "f3d", "blend", "gcode"]),
+  cad: new Set([...Object.keys(CAD_LABELS), "blend", "gcode"]),
   image: new Set(["png", "jpg", "jpeg", "tiff", "tif", "gif", "webp", "heic", "svg"]),
   video: new Set(["webm", "mp4", "mov", "mkv", "avi", "m4v"]),
   document: new Set(["pdf", "doc", "docx", "xls", "xlsx", "txt", "md", "csv"]),

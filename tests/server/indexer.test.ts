@@ -41,6 +41,31 @@ function setup() {
 }
 
 describe("reconcileStorage: indexing new files", () => {
+  it("indexes maker files with CAD metadata and the appropriate content type", async () => {
+    const t = setup();
+    try {
+      const types = {
+        "frame.GLB": "model/gltf-binary",
+        "frame.gltf": "model/gltf+json",
+        "profile.DxF": "image/vnd.dxf",
+        "panel.igs": "model/iges",
+        "board.kicad_pro": "application/json",
+        "housing.scad": "text/plain",
+        "slice.ctb": "application/octet-stream"
+      };
+      for (const name of Object.keys(types)) {
+        t.write(name, name);
+      }
+      await t.run();
+      const files = t.repo.listFiles();
+      for (const [name, mimeType] of Object.entries(types)) {
+        expect(files.find((file) => file.name === name)).toMatchObject({ family: "cad", mimeType });
+      }
+    } finally {
+      t.db.close();
+    }
+  });
+
   it("indexes existing files from the storage tree", async () => {
     const t = setup();
     try {
